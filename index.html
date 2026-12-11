@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>That Tab • A browser from memory</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<script type="application/json" id="collection">
+[
+ {"id":"tide","title":"Low Water","description":"A coastal tide journal with a striped lighthouse, sea, sunset and shore walks.","note":"Go back at low tide with a sketchbook.","path":"#low-water","icon":"≈","color":"#28677a","tag":"North Sea • Field journal","copy":"At half past six, a path appeared where the sea had been. We followed it out to the light.","detail":"06:32   Low tide     /     12:46   High tide"},
+ {"id":"garden","title":"Key Garden","description":"Every letter you type plays soft musical piano notes and grows a flower.","note":"Try this under the opening credits.","path":"#key-garden","icon":"✿","color":"#48704a","tag":"A little piano","copy":"Type a few letters to grow a melody.","detail":"Each letter plants a flower."},
+ {"id":"carbon","title":"Carbon Copy","description":"A mechanical typewriter with clicky clacking sounds as you type on paper.","note":"Use this for the detective story.","path":"#carbon-copy","icon":"T","color":"#995034","tag":"Portable typewriter • No. 03","copy":"Write a line. Listen to the keys strike the paper.","detail":"The carriage rings on return."},
+ {"id":"color","title":"Pigment Club","description":"A watercolour palette archive of blue paint swatches and pigment recipes.","note":"Mix indigo with a touch of burnt sienna.","path":"#pigment-club","icon":"◒","color":"#645692","tag":"Watercolour library • 08","copy":"Five blues, from the thin wash of a winter morning to the last light over the hills.","detail":"Mist  /  Cerulean  /  Cobalt  /  Denim  /  Indigo"},
+ {"id":"moon","title":"Night Shift","description":"A lunar calendar showing moon phases, a starry night sky and astronomy notes.","note":"","path":"#night-shift","icon":"☾","color":"#394563","tag":"Observatory • Lunar atlas","copy":"Look along the line between light and shadow. Even the smallest craters cast long shadows there.","detail":"Waxing crescent   /   Day 4   /   18% illuminated"},
+ {"id":"tea","title":"Steep","description":"A tea brewing guide with a steaming cup, green tea temperature and steeping times.","note":"Try a shorter second infusion.","path":"#steep","icon":"♨","color":"#9c5a23","tag":"Tea notebook • Sencha","copy":"Let the kettle rest. Pour slowly over the leaves, then share the last drops between the cups.","detail":"70 °C   /   3 grams   /   60 seconds"}
+]
+</script>
+<main>
+<header><strong><i>▰</i> That Tab</strong><span id="status">Local collection</span><button id="reset">↺ &nbsp;Reset demo</button></header>
+<nav aria-label="Six fictional tabs"></nav>
+<section class="window">
+<div class="bar"><span id="address"></span><button id="edit">✎ &nbsp;Edit note</button></div>
+<div id="note"></div>
+<form id="editor" hidden><input aria-label="Saved note" maxlength="500" placeholder="Leave blank to remove the note"><button>Save</button><button type="button" id="cancel">Cancel</button></form>
+<article>
+<div class="info"><small></small><h1></h1><p></p><textarea hidden aria-label="Type to play" placeholder="Start typing here…" spellcheck="false"></textarea><div id="detail"></div></div>
+<div id="art" aria-hidden="true"></div>
+</article>
+</section>
+<section class="desk">
+<div id="log" role="log" aria-live="polite"></div>
+<form id="ask"><button type="button" id="mic" aria-label="Start listening" title="Speak in English"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2M12 19v4"/></svg></button><input aria-label="Ask That Tab" autocomplete="off" maxlength="800" required placeholder="What do you remember about the tab?"><button id="done" type="button" hidden>Done</button><button id="send" aria-label="Send question">↑</button></form>
+<footer><span id="state" role="status"></span><button id="stop" disabled>■ &nbsp;Stop</button><button id="replay" disabled>▶ &nbsp;Replay</button></footer>
+</section>
+</main>
+<script src="app.js"></script>
+</html>
