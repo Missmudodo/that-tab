@@ -127,13 +127,20 @@ function simple(text){
   return {ids,actions,question:''};
 }
 function resolve(d,text){
+  text=text.trim().replace(/\b(musical|clicky) won\b/i,'$1 one');
+  const hint=simple(text);
+  const choice=/^(the )?(clicky|musical|typewriter|piano)( one)?[.!? ]*$/i.test(text);
+  if(choice && hint.ids.length===1)d={...hint,actions:['find']};
+  if(/^(yes|yeah|yep|sure|ok|go ahead|open it)\b/i.test(text) && pending.length===1 && hint.actions.includes('note') && !hint.ids.some(id=>!pending.includes(id)))
+    d={ids:pending.slice(),actions:['open','note']};
+  if(!hint.ids.length && /\b(tickets?|airplanes?|flights?|airfares?|hotels?|bookings?)\b/i.test(text))
+    d={ids:[],actions:['find']};
   const {ids,actions}=d;
   if(!Array.isArray(ids)||!ids.every(byId)||!Array.isArray(actions))throw Error();
   if(actions.includes('cancel')){pending=[];return 'Okay. I’ll leave this tab open.';}
   const yes=/^(yes|yeah|yep|sure|ok|go ahead|open it)\b/i.test(text);
   let matches=[...new Set(ids)];
   if(yes && pending.length && /^(yes|yeah|yep|sure|ok|go ahead|open it)[.,!? ]*(why did i save it( again)?[?!. ]*)?$/i.test(text))matches=[...pending];
-  const hint=simple(text);
   if(hint.ids.length===2 && hint.ids.includes('garden') && hint.ids.includes('carbon'))matches=hint.ids;
   if(!matches.length){pending=[];return 'I can’t find that in these six tabs. What else do you remember?';}
   if(matches.length>1){
